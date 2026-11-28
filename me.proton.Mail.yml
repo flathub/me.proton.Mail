@@ -59,8 +59,8 @@ modules:
       - type: file
         dest-filename: ProtonMail.deb
         only-arches: [x86_64]
-        url: https://proton.me/download/mail/linux/1.15.0/ProtonMail-desktop-beta.deb
-        sha512: 9a0f3f4a1190b01017becdf5a0ae92583a7f3c67a34b1557ea7aa80bfed7e5b6d7701bbf0a388cede38a3e7d8c5bc4522b18605eb1949828b2c954954459f55c
+        url: https://proton.me/download/mail/linux/1.16.1/ProtonMail-desktop-beta.deb
+        sha512: 5e2585499351eaf025add077823e3a842833c57922274a7605aca93f56a4af7584133626b869ffe6e10db81e2b82004b9d122b229d9fd53ce1b37be894c51905
         x-checker-data:
           type: json
           url: https://proton.me/download/mail/linux/version.json
