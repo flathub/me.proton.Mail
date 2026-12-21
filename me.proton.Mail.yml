@@ -57,7 +57,8 @@ modules:
         text += '\ntrustLockfile: true\n'
         pathlib.Path('pnpm-workspace.yaml').write_text(text)
         "
-      - pnpm --filter proton-inbox-desktop... install --offline --frozen-lockfile --trust-lockfile --ignore-scripts
+      - pnpm --filter proton-inbox-desktop... install --offline --frozen-lockfile
+        --trust-lockfile --ignore-scripts
 
 
       - cd applications/inbox-desktop && pnpm exec electron-forge package
@@ -88,8 +89,8 @@ modules:
     sources:
       - type: git
         url: https://github.com/ProtonMail/WebClients.git
-        tag: proton-inbox-desktop@1.16.1
-        commit: a2e93b9af665f9dcef254d2f182dfd732f592325
+        tag: proton-inbox-desktop@1.17.0
+        commit: 896fb959f7ea32ad644fccacf4a74fdd5eaa5fe8
         x-checker-data:
           type: json
           url: https://proton.me/download/mail/linux/version.json
