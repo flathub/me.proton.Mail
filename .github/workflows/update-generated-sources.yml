@@ -61,7 +61,8 @@ jobs:
             --branch "${{ steps.upstream.outputs.tag }}" \
             https://github.com/ProtonMail/WebClients.git _webclient
           git -C _webclient sparse-checkout set --no-cone \
-            /pnpm-lock.yaml /applications/inbox-desktop/package.json
+            /pnpm-lock.yaml /pnpm-workspace.yaml \
+            /applications/inbox-desktop/package.json
 
       - name: Regenerate generated-sources.json
         if: steps.upstream.outputs.needed == 'true'
@@ -73,7 +74,12 @@ jobs:
             pnpm _webclient/pnpm-public.lock \
             -o generated-sources.json
           python3 prune-generated-sources.py generated-sources.json \
-            _webclient/applications/inbox-desktop/package.json
+            _webclient/applications/inbox-desktop/package.json \
+            _webclient/pnpm-workspace.yaml
+
+      - name: Sync pnpm version
+        if: steps.upstream.outputs.needed == 'true'
+        run: python3 sync-pnpm-version.py me.proton.Mail.yml _webclient/pnpm-lock.yaml
 
       - name: Add release to metainfo
         if: steps.upstream.outputs.needed == 'true'
@@ -87,7 +93,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add generated-sources.json me.proton.Mail.metainfo.xml
+          git add generated-sources.json me.proton.Mail.metainfo.xml me.proton.Mail.yml
           if ! git diff --cached --quiet; then
             git commit -m "Regenerate sources for ${{ steps.upstream.outputs.tag }}"
             git push origin "HEAD:${{ github.head_ref || github.ref }}"
