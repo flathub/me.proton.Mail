@@ -24,12 +24,12 @@ modules:
       - install -Dm755 pnpm -t ${FLATPAK_DEST}/bin
     sources:
       - type: archive
-        url: https://registry.npmjs.org/@pnpm/exe.linux-x64/-/exe.linux-x64-12.13.0.tgz
-        sha512: b781185051b848f61a2495504e85883eafe52c1aae08f0b132db7dbd5fff1e2ad20e5df7d9d9f10e7c20bdd5b6f6ca8b83739bdb1ef3150ebd1d92f2a02c9fa5
+        url: https://registry.npmjs.org/@pnpm/exe.linux-x64/-/exe.linux-x64-12.25.1.tgz
+        sha512: 0dbd93e82b5234ef218c6e8521290e699d8f5bf3a9ca7a17713fa3584878e310e0481b7af2b81b8c621bce35d2289faf1f69a4a14c5a51909c2cbbac055a9e97
         only-arches: [x86_64]
       - type: archive
-        url: https://registry.npmjs.org/@pnpm/exe.linux-arm64/-/exe.linux-arm64-12.13.0.tgz
-        sha512: 8e9dbd89af9f4cd861797cede05454c390b0156f5c68f34474b46ecbbfc395bbf7b23fa21e575f2577c2a2390f13883bd4d3d5c0ca58e44a1cee791f59ec6aac
+        url: https://registry.npmjs.org/@pnpm/exe.linux-arm64/-/exe.linux-arm64-12.25.1.tgz
+        sha512: e79362ebecde6e72f6cddbcaab6ded6421166ed3d230a790d4cc09030a83a92fd58c3fd9ea14f40652524c5bc729482b58e0719c7e74d624c8c9080b543f827f
         only-arches: [aarch64]
 
   - name: proton-mail
@@ -57,7 +57,8 @@ modules:
         text += '\ntrustLockfile: true\n'
         pathlib.Path('pnpm-workspace.yaml').write_text(text)
         "
-      - pnpm --filter proton-inbox-desktop... install --offline --frozen-lockfile --trust-lockfile --ignore-scripts
+      - pnpm --filter proton-inbox-desktop... install --offline --frozen-lockfile
+        --trust-lockfile --ignore-scripts
 
 
       - cd applications/inbox-desktop && pnpm exec electron-forge package
@@ -88,8 +89,8 @@ modules:
     sources:
       - type: git
         url: https://github.com/ProtonMail/WebClients.git
-        tag: proton-inbox-desktop@1.16.1
-        commit: a2e93b9af665f9dcef254d2f182dfd732f592325
+        tag: proton-inbox-desktop@1.17.0
+        commit: 896fb959f7ea32ad644fccacf4a74fdd5eaa5fe8
         x-checker-data:
           type: json
           url: https://proton.me/download/mail/linux/version.json
