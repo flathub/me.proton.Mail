@@ -128,8 +128,8 @@
     </content_rating>
 
     <releases>
-        <release version="1.99.99" date="2026-12-09">
-            <description></description>
+        <release version="1.17.0" date="2026-12-14">
+            <description/>
         </release>
         <release version="1.16.1" date="2026-11-10">
             <description/>
